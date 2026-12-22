@@ -243,23 +243,20 @@ html.pre,html.pre body{background:#FAF8F2}html.pre header{transform:translateY(-
 .cat .m{font-size:min(14px,3.4vw)}.row.solo .w1:last-child:nth-child(odd) .t{aspect-ratio:3/4!important;height:auto}.big .w1:only-child .t img.p.r{top:18%;height:80%}.big .w1:only-child .t{height:auto}.big:has(.ph){grid-template-columns:minmax(0,1fr)!important}.big .t.ph{aspect-ratio:3/4!important}.solo .ex{display:none}.solo .t img.f{inset:0;width:100%;height:100%;transform:none!important;-webkit-mask-image:none;mask-image:none}}
 /* ===== движение ===== */
 :root{--e:cubic-bezier(.16,1,.3,1)}
-.rv{opacity:.25;translate:0 36px}.rv.go{opacity:1;translate:0 0;transition:opacity .5s ease var(--d,0ms),translate 1.05s var(--e) var(--d,0ms)}
-/* лёгкая глубина: фото внутри блока едет чуть медленнее самого блока */
-@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){
-.b:not(#hero):not(.kel)>img.bg{top:-5%;height:110%;animation:deep linear both;animation-timeline:view()}
-#hero>img{animation:hero linear both;animation-timeline:scroll();animation-range:0 calc(var(--sv)*100)}
-#hero .cap{animation:herot linear both;animation-timeline:scroll();animation-range:0 calc(var(--sv)*55)}}}
-@keyframes deep{from{translate:0 -4%}to{translate:0 4%}}@keyframes hero{to{translate:0 14%}}@keyframes herot{to{translate:0 60px;opacity:0}}
+/* свет «включается»: тёмная вуаль над фото с лампами один раз тает */
+.lit::after{content:'';position:absolute;inset:0;background:#140c06;opacity:0;pointer-events:none}.lit.off::after{opacity:.5}.lit>.cap,.lit>.dots{z-index:1}
+/* смена картинок: новая проявляется поверх старой, поэтому нет провала в темноту */
+.b.fade>img.bg{z-index:-2;transition:opacity 0s .34s}.b.fade>img.bg.on{z-index:-1;transition:opacity .34s cubic-bezier(.4,0,.2,1)}
+#sn{min-height:2lh}
 /* нажатие пальцем */
-@media(hover:none){a.b,.t,.btn,.ch button,.opt button{transition:scale .45s var(--e),background .25s,color .25s}a.b:active,.t:active{scale:.985}.btn:active,.ch button:active,.opt button:active{scale:.95}}
+@media(hover:none){.btn,.ch button,.opt button{transition:scale .4s var(--e),background .25s,color .25s}.btn:active,.ch button:active,.opt button:active{scale:.96}}
 .hr.pop svg{animation:pop .5s var(--e)}@keyframes pop{0%{scale:1}35%{scale:1.32}100%{scale:1}}
-/* переход между страницами */
-::view-transition{pointer-events:none}::view-transition-old(root),::view-transition-new(root){animation-duration:.42s;animation-timing-function:ease}
-::view-transition-group(card){animation-duration:.6s;animation-timing-function:var(--e);border-radius:var(--r);overflow:hidden}::view-transition-old(card),::view-transition-new(card){height:100%;width:100%;object-fit:cover;animation-duration:.35s}
-/* островок: стеклянная капля под выбранным значком */
-#dock{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}#dock a{position:relative;z-index:1;-webkit-user-drag:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
-#dock .pl{position:absolute;left:8px;top:4px;width:56px;height:40px;border-radius:20px;z-index:0;opacity:0;transition:opacity .35s;pointer-events:none;will-change:transform;background:#ffffff24;box-shadow:inset 0 1px 1px #ffffff66,inset 0 -1px 1px #ffffff26,inset 0 0 0 .5px #ffffff1f}
-#dock.sel .pl{opacity:1}#dock svg{opacity:calc(.62 + .38*var(--k,0))!important;fill:currentColor;fill-opacity:var(--k,0);scale:calc(1 + .1*var(--k,0));transition:none}
+.mp{align-items:baseline}.mp .ey{font-size:inherit;line-height:inherit}@media(hover:none){.mp .ey{padding:8px 0;border-bottom:1px solid #0000}}
+/* мелочи по ширинам */
+.f2{grid-template-columns:repeat(2,minmax(0,1fr))}.rd{grid-template-columns:repeat(2,minmax(0,1fr))}.fd input{width:100%;min-width:0}
+@media(max-width:640px){.f2,.rd{grid-template-columns:minmax(0,1fr)}.r3.one{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:380px){.cat .m{font-size:3.3vw;letter-spacing:-.045em}}
+@media(max-width:360px){.r3>.t{aspect-ratio:3/4}}
 /* пустые страницы: крупнее текст и кнопка */
 .em{gap:20px}.em .tx{font-size:16px;line-height:24px}.em .btn{height:44px;padding:0 24px;font-size:16px;margin-top:4px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;translate:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
