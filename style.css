@@ -225,4 +225,16 @@ main{padding-top:60px}#hero{margin-top:-60px}
 #toast{bottom:76px;font-size:14px;padding:12px 16px}.li{padding:12px}.sum .tt{font-size:19px}.pn legend{font-size:18px}.pn fieldset{margin-bottom:24px}.fd,.rd label,.rd span,#res a,.nt,.tmp button{font-size:14px;line-height:20px}.fd input{height:44px}.rd label{padding:12px 16px}}
 @media(hover:none){.sw button::before,.sw a::before,.ch button::before,.opt button::before{content:'';position:absolute;inset:-7px -5px}.ch button,.opt button{position:relative}footer .in a{padding:8px 0}.mp a{padding:8px 0}}
 .nb{margin-top:16px;font-size:14px;line-height:20px;opacity:.6;text-align:center}
+/* один товар в фильтре: карточка и второе фото рядом, ничего не растягивается */
+.duo .b{min-height:0}.duo .t.up img.f{object-position:50% 14%}.duo .b>img.bg{object-position:50% 30%}
+/* заставка */
+html.pre,html.pre body{background:#FAF8F2}html.pre header{transform:translateY(-150%)}html.pre #dock{transform:translate(-50%,calc(100% + 40px))}
+#hero{transition:background-color .9s}.i0 #hero{transition:none}#hero .l1{transition-duration:.5s}#hero .cap{transition-duration:.7s}#hero>img{transition-duration:1s}
+@media(max-width:860px){#hero .brand{top:-48px}}
+/* телефон: главный экран, комнаты и «Что такое Pragma» на всю высоту */
+@media(max-width:640px){
+#hero{height:100vh;height:100lvh;min-height:560px;max-height:240vw}#hero .cap{top:calc(6svh + 64px)}#hero>img{object-position:72% 100%}
+#rooms,.rm-bedroom,.rm-living,.rm-bath{min-height:min(156vw,80svh)}
+#br{min-height:100vh;min-height:100svh;padding:96px 20px;gap:24px}#br .xl{font-size:min(7.4vw,34px)}#br .tx{font-size:16px;line-height:24px}
+.cat .m{font-size:min(14px,3.4vw)}.duo{grid-template-columns:minmax(0,1fr)!important}.duo .b{display:none}.duo .t{aspect-ratio:3/4!important}.duo .t.up img.f{object-position:50% 0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
